@@ -48,12 +48,12 @@ fun informacaoLivros(navController: NavController,nome:String?,genero:String?,au
         drawerState = DrawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Text("Menu do App Tarefas", modifier = Modifier.padding(16.dp))
+                Text("Menu do App Livros", modifier = Modifier.padding(16.dp))
                 HorizontalDivider()
                 NavigationDrawerItem(
-                    label = { Text(text = "Lista de Tarefas") },
+                    label = { Text(text = "Lista de Livros") },
                     selected = false,
-                    onClick = { navController.navigate("ListaLivro") }
+                    onClick = { navController.navigate("ListaLivros") }
                 )
                 NavigationDrawerItem(
                     label = { Text(text = "Cadastrar Livros") },
@@ -68,7 +68,7 @@ fun informacaoLivros(navController: NavController,nome:String?,genero:String?,au
             modifier = Modifier.fillMaxSize(),
             topBar = {
                 TopAppBar(
-                    title = { Text("Lista de Tarefas") },
+                    title = { Text("Lista de Livros") },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Purple400,
                         titleContentColor = WHITE

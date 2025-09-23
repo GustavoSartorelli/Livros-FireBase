@@ -11,12 +11,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.livrosfirebase.ui.theme.LivrosFirebaseTheme
+import com.example.livrosfirebase.view.Cadastro
 import com.example.livrosfirebase.view.CadastroLivro
 import com.example.livrosfirebase.view.ListaLivros
+import com.example.livrosfirebase.view.Login
 import com.example.livrosfirebase.view.informacaoLivros
 
 class MainActivity : ComponentActivity() {
@@ -25,9 +28,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             LivrosFirebaseTheme {
-                val navController = rememberNavController()
 
-                NavHost(navController, startDestination = "CadastroLivro") {
+                val navController = rememberNavController()
+                NavHost(navController, startDestination = "Login") {
+                    composable(route = "Login") {
+                        Login(navController)
+                    }
+                    composable(route = "Cadastro"){
+                        Cadastro(navController)
+                    }
                     composable(route = "CadastroLivro") {
                         CadastroLivro(navController)
                     }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.BottomAppBar
@@ -42,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.livrosfirebase.datasource.Authentication
 import com.example.livrosfirebase.datasource.DataSource
 import com.example.livrosfirebase.ui.theme.Purple400
 import com.example.livrosfirebase.ui.theme.WHITE
@@ -51,11 +53,12 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListaLivros(navController: NavController){
+
     val dataSource = DataSource()
     var ListaLivros by remember { mutableStateOf(listOf<Map<String, Any>>()) }
     var mensagem by remember { mutableStateOf("") }
 
-    var scope = rememberCoroutineScope()
+    val Auth = Authentication()
 
     //Carregar lista ao abrir a tela
     LaunchedEffect(Unit) {
@@ -65,16 +68,39 @@ fun ListaLivros(navController: NavController){
         )
     }
 
-    var DrawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val DrawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    var scope = rememberCoroutineScope()
+
     //Menu de navegação
     ModalNavigationDrawer(
         drawerState = DrawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Text("Menu do App Tarefas", modifier = Modifier.padding(16.dp))
+                NavigationDrawerItem(
+                    label = { Text("Usuário", fontWeight = FontWeight.Bold) },
+                    selected = false,
+                    onClick = { }
+                )
                 HorizontalDivider()
                 NavigationDrawerItem(
-                    label = { Text(text = "Lista de Tarefas") },
+                    label = { Text(Auth.user?.email.toString()) },
+                    selected = false,
+                    onClick = { }
+                )
+                NavigationDrawerItem(
+                    label = { Text( "Logout") },
+                    selected = false,
+                    icon = { Icon(Icons.Default.Close, contentDescription = "")} ,
+                    onClick = {
+                        Auth.logout()
+                        navController.navigate("Login")
+                    }
+                )
+
+                Text("Menu do App Livros", modifier = Modifier.padding(16.dp))
+                HorizontalDivider()
+                NavigationDrawerItem(
+                    label = { Text(text = "Lista de Livros") },
                     selected = false,
                     onClick = {navController.navigate("ListaLivros")}
                 )
@@ -91,7 +117,7 @@ fun ListaLivros(navController: NavController){
             modifier = Modifier.fillMaxSize(),
             topBar = {
                 TopAppBar(
-                    title = { Text("Lista de Tarefas") },
+                    title = { Text("Lista de Livros") },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Purple400,
                         titleContentColor = WHITE
